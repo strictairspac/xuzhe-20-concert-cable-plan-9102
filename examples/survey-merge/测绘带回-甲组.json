@@ -1,0 +1,108 @@
+{
+  "format": "xq-survey",
+  "version": 1,
+  "drawingVersion": "DWG-XZ-2026-12",
+  "team": {
+    "id": "jia",
+    "name": "甲测绘组"
+  },
+  "surveyedAt": "2026-12-03T15:40:00+08:00",
+  "note": "同一版线槽图离线测绘带回",
+  "trays": [
+    {
+      "code": "C1",
+      "name": "控台到北转角",
+      "from": "FOH",
+      "to": "北角",
+      "length": 14,
+      "path": "北通道",
+      "capacity": 3
+    },
+    {
+      "code": "C2",
+      "name": "控台到西转角",
+      "from": "FOH",
+      "to": "西角",
+      "length": 18,
+      "path": "场边",
+      "capacity": 1
+    },
+    {
+      "code": "C3",
+      "name": "北侧勾连西转角",
+      "from": "北角",
+      "to": "西角",
+      "length": 7,
+      "path": "横跨",
+      "capacity": 2
+    },
+    {
+      "code": "C4",
+      "name": "北转角到舞台",
+      "from": "北角",
+      "to": "台口",
+      "length": 12,
+      "path": "场边",
+      "capacity": 2
+    },
+    {
+      "code": "C5",
+      "name": "西转角到舞台",
+      "from": "西角",
+      "to": "台口",
+      "length": 14,
+      "path": "场边",
+      "capacity": 2
+    },
+    {
+      "code": "C6",
+      "name": "舞台到字幕工作位",
+      "from": "台口",
+      "to": "字幕位",
+      "length": 7,
+      "path": "场边",
+      "capacity": 2
+    },
+    {
+      "code": "C7",
+      "name": "北转角到左灯位",
+      "from": "北角",
+      "to": "左灯位",
+      "length": 9,
+      "capacity": 2,
+      "path": "场边",
+      "note": "甲组补测新槽段"
+    }
+  ],
+  "junctions": [
+    {
+      "code": "JA-J1",
+      "trayCode": "C4",
+      "meters": 4.5,
+      "label": "甲组接点 C4+4.5",
+      "note": "舞台左面分流点"
+    }
+  ],
+  "lines": [
+    {
+      "code": "JA-L1",
+      "name": "甲组·舞台左支路",
+      "from": "北角",
+      "to": "C4+4.5",
+      "length": 8,
+      "priority": 2,
+      "path": "端口",
+      "note": "线路接到甲组标的 4.5m 接点"
+    },
+    {
+      "code": "JA-L2",
+      "name": "甲组·左灯联络",
+      "from": "FOH",
+      "to": "左灯位",
+      "length": 26,
+      "priority": 3,
+      "path": "端口",
+      "note": "经甲组新增 C7 槽段"
+    }
+  ]
+}

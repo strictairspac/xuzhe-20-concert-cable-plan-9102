@@ -3,12 +3,36 @@ import type { State } from './types'
 
 const key = meta.slug + ':workspace:v1'
 
+export function emptyMergeCollections() {
+  return {
+    surveys: [] as State['surveys'],
+    junctions: [] as State['junctions'],
+    capacityReports: [] as State['capacityReports'],
+    verdicts: {} as State['verdicts'],
+    mergeSessions: [] as State['mergeSessions'],
+  }
+}
+
+export function normalizeState(data: Partial<State> | null | undefined): State | undefined {
+  if (!data || !Array.isArray(data.items) || !Array.isArray(data.runs) || !Array.isArray(data.handoffs)) return
+  if (!['operator', 'reviewer', 'reader'].includes(data.role ?? '')) return
+  return {
+    items: data.items,
+    runs: data.runs,
+    handoffs: data.handoffs,
+    role: data.role as State['role'],
+    surveys: data.surveys ?? [],
+    junctions: data.junctions ?? [],
+    capacityReports: data.capacityReports ?? [],
+    verdicts: data.verdicts ?? {},
+    mergeSessions: data.mergeSessions ?? [],
+  }
+}
+
 export function readState(): State | undefined {
   try {
     const data = JSON.parse(localStorage.getItem(key) ?? 'null')
-    if (!data || !Array.isArray(data.items) || !Array.isArray(data.runs) || !Array.isArray(data.handoffs)) return
-    if (!['operator', 'reviewer', 'reader'].includes(data.role)) return
-    return data
+    return normalizeState(data)
   } catch {
     return undefined
   }

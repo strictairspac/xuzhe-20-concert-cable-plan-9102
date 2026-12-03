@@ -1,0 +1,108 @@
+{
+  "format": "xq-survey",
+  "version": 1,
+  "drawingVersion": "DWG-XZ-2026-12",
+  "team": {
+    "id": "yi",
+    "name": "乙测绘组"
+  },
+  "surveyedAt": "2026-12-03T15:40:00+08:00",
+  "note": "同一版线槽图离线测绘带回",
+  "trays": [
+    {
+      "code": "C1",
+      "name": "控台到北转角",
+      "from": "FOH",
+      "to": "北角",
+      "length": 14,
+      "path": "北通道",
+      "capacity": 3
+    },
+    {
+      "code": "C2",
+      "name": "控台到西转角",
+      "from": "FOH",
+      "to": "西角",
+      "length": 18,
+      "path": "场边",
+      "capacity": 1
+    },
+    {
+      "code": "C3",
+      "name": "北侧勾连西转角",
+      "from": "北角",
+      "to": "西角",
+      "length": 7,
+      "path": "横跨",
+      "capacity": 2
+    },
+    {
+      "code": "C4",
+      "name": "北转角到舞台",
+      "from": "北角",
+      "to": "台口",
+      "length": 12,
+      "path": "场边",
+      "capacity": 4
+    },
+    {
+      "code": "C5",
+      "name": "西转角到舞台",
+      "from": "西角",
+      "to": "台口",
+      "length": 14,
+      "path": "场边",
+      "capacity": 2
+    },
+    {
+      "code": "C6",
+      "name": "舞台到字幕工作位",
+      "from": "台口",
+      "to": "字幕位",
+      "length": 7,
+      "path": "场边",
+      "capacity": 2
+    },
+    {
+      "code": "C8",
+      "name": "舞台到右灯位",
+      "from": "台口",
+      "to": "右灯位",
+      "length": 5,
+      "capacity": 2,
+      "path": "场边",
+      "note": "乙组补测新槽段"
+    }
+  ],
+  "junctions": [
+    {
+      "code": "YB-J1",
+      "trayCode": "C4",
+      "meters": 9,
+      "label": "乙组接点 C4+9.0",
+      "note": "舞台右面分流点"
+    }
+  ],
+  "lines": [
+    {
+      "code": "YB-L1",
+      "name": "乙组·舞台右支路",
+      "from": "C4+9",
+      "to": "台口",
+      "length": 6,
+      "priority": 2,
+      "path": "端口",
+      "note": "线路接到乙组标的 9.0m 接点"
+    },
+    {
+      "code": "YB-L2",
+      "name": "乙组·右灯联络",
+      "from": "台口",
+      "to": "右灯位",
+      "length": 12,
+      "priority": 3,
+      "path": "端口",
+      "note": "经乙组新增 C8 槽段"
+    }
+  ]
+}

@@ -44,6 +44,20 @@ docker compose up -d --build --wait
 5. 核对最长单线与线盘长度。
 6. 切换复核员签发并导出布线交接。
 
+## 两组离线测绘合并
+
+两组拿同一版线槽图离线测绘，回到「线槽与端口」页的 **两组测绘文件合并** 面板，一次选择（或分两次选择）各自带回的 JSON 后点击「合并带回文件」。面板也提供「载入两组示例文件」，内置 `examples/survey-merge/` 中 `测绘带回-甲组.json`、`测绘带回-乙组.json` 的同款场景。
+
+合并规则与业务约束：
+
+1. **同槽不同米数的接点全部保留**：接点以「原槽号 + 毫米取整米数」为稳定身份（如 `jct:C4:4500`、`jct:C4:9000`）。同一原槽上的多个接点会把槽段切成多段参与图计算，线路端点引用接点米数时即接到该组标注的位置（示例中甲组线路走 C4+4.5 的 4.5 m 段，乙组线路走 C4+9.0 到台口的 3 m 段）。
+2. **容量冲突双份留档待核**：同一槽段收到两组不同容量报数时，两份 `capacityReports` 都保留，槽段标记「待核」；面板冲突卡可逐份「采用此报数」或录入核定值。
+3. **演算避开待核槽段**：路径分配与合并面板的实时避核演算都不会把未核定槽段放入图中，其余已合并的新槽、接点、线路与一致报数照常参与 Dijkstra 分配；因此被待核槽段挡住的线路会标为「搁置待核」，并注明受阻槽段。
+4. **核定后一键接回**：容量核定写入 `verdicts`（原始报数不删除），点击「核定后接回搁置线路」即按既有线路记录重新演算并保存快照，搁置线路直接恢复分配，无需重新录入。
+5. **中断重试幂等**：每次合并先生成带确定性指纹的合并会话并落盘（`mergeSessions`，含逐操作 `appliedKeys` 检查点）；槽、接点、报数、线路都使用稳定键做 upsert。合并中途退出（或刷新页面）后，在「有中途退出的合并会话」卡片点「重试合并」，或用同一批文件再次合并，都不会重复建槽或接点。
+
+测绘文件为 `xq-survey/1` JSON：顶层含 `drawingVersion`、`team{id,name}`、`trays[]`（`code/name/from/to/length/capacity/path`）、`junctions[]`（`trayCode/meters/label`）、`lines[]`（`code/name/from/to/length/priority/path`，端点可写 `C4+4.5`、`jct:C4:4500` 或接点编号）。解析器同时兼容中文字段别名、裸记录数组与 `{items|records}` 记录包（记录类型为 `线槽 / 线路 / 接点`）。合并纯逻辑位于 `src/domain/survey.ts`、`src/domain/merge.ts`、`src/domain/analysis.ts`，可脱离浏览器用 `tsx` 直接验收。
+
 ## 技术栈
 
 React 18, TypeScript, Material UI, Zustand, React Router, Vite, Web Storage, NGINX, Docker Compose
